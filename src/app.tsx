@@ -161,6 +161,16 @@ export const App = () => (
   <main>
     <header>
       <h1>Prime spiral</h1>
+      <p class="intro">
+        Arrange consecutive numbers in a square spiral and look for patterns in
+        the primes. A prime is a whole number greater than 1 with exactly two
+        positive divisors: 1 and itself.
+      </p>
+      <p class="intro">
+        The left picture marks real primes in teal. The right shuffles the same
+        number of dots. Compare the two to see which lines depend on the actual
+        numbers.
+      </p>
       <p aria-live="polite">
         {format(start.value)}–{format(last.value)} · {format(primeCount.value)}
         {" "}
@@ -247,6 +257,14 @@ export const App = () => (
         Forty primes
       </button>
     </div>
+    <p class="guide">
+      Try <strong>Forty primes</strong>{" "}
+      for a diagonal with 40 primes and one composite, 1,681 = 41 × 41.{" "}
+      <strong>Odd squares</strong>{" "}
+      shows a ray containing 1, 9, 25, 49, … with no primes. Click a position to
+      inspect its number; use <strong>Reshuffle</strong>{" "}
+      to change the comparison.
+    </p>
     <div class="plots">
       <Plot shuffled={false} />
       <Plot shuffled />

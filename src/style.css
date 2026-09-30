@@ -37,6 +37,20 @@ header p {
   color: var(--muted);
 }
 
+header .intro {
+  max-width: 76ch;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.guide {
+  max-width: 90ch;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 button,
 input,
 select {
