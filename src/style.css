@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  color: #172a32;
+  background: #fff;
+  --muted: #52636b;
+  --line: #ced9dc;
+  --plot: #f4f8f8;
+  --prime: #157765;
+  --empty: #82999e;
+  --amber: #9a651a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+header p {
+  margin: 8px 0 24px;
+  color: var(--muted);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: inherit;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-height: 40px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--prime);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--prime);
+  outline-offset: 3px;
+}
+
+input {
+  width: 112px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+form,
+.controls,
+.presets {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.presets {
+  margin: 16px 0 24px;
+}
+
+.plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+figcaption {
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+figcaption span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.plot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--plot);
+  cursor: crosshair;
+}
+
+.prime-dot {
+  fill: var(--prime);
+}
+
+.unmarked-dot {
+  fill: var(--empty);
+}
+
+.diagonal {
+  stroke: var(--amber);
+}
+
+.selection {
+  stroke: currentColor;
+  fill: none;
+}
+
+.prime-number {
+  fill: var(--prime);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--plot);
+  stroke-width: 0.09;
+}
+
+.other-number {
+  fill: var(--muted);
+}
+
+.legend,
+.formula {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.inspection {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.inspection p {
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 20px 16px;
+  }
+  .plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls {
+    gap: 16px 12px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e7eef5;
+    background: #101820;
+    --muted: #adbdce;
+    --line: #3a4b58;
+    --plot: #101c2a;
+    --prime: #6de2cc;
+    --empty: #75899b;
+    --amber: #efb864;
+  }
+}
