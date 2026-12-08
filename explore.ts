@@ -1,10 +1,10 @@
-/// <reference lib="deno.ns" />
-
 import { MAX_START, primeSieve } from "./src/spiral.ts"
 
 export const choose = (total: number, count: number): bigint => {
   if (
-    !Number.isSafeInteger(total) || !Number.isSafeInteger(count) || total < 0
+    !Number.isSafeInteger(total) ||
+    !Number.isSafeInteger(count) ||
+    total < 0
   ) {
     throw new RangeError(
       "Binomial arguments must be safe integers with a nonnegative total",
@@ -13,7 +13,7 @@ export const choose = (total: number, count: number): bigint => {
   if (count < 0 || count > total) return 0n
   let result = 1n
   for (let index = 1; index <= Math.min(count, total - count); index++) {
-    result = result * BigInt(total - index + 1) / BigInt(index)
+    result = (result * BigInt(total - index + 1)) / BigInt(index)
   }
   return result
 }
@@ -51,10 +51,12 @@ if (import.meta.main) {
   )
   console.table(ranked.slice(0, 8))
 
-  const lucky = Array.from({ length: MAX_START - 1 }, (_, index) => index + 2)
-    .filter((constant) =>
-      primes[constant] && primeStreak(constant) === constant - 1
-    )
+  const lucky = Array.from(
+    { length: MAX_START - 1 },
+    (_, index) => index + 2,
+  ).filter(
+    (constant) => primes[constant] && primeStreak(constant) === constant - 1,
+  )
   console.log(
     "Constants c with n² + n + c prime for every n = 0, …, c − 2:",
     lucky,
@@ -64,8 +66,8 @@ if (import.meta.main) {
   console.log("Roots of n² + n + 41 modulo each prime up to 41:")
   for (let p = 2; p <= 41; p++) {
     if (!primes[p]) continue
-    const roots = Array.from({ length: p }, (_, n) => n).filter((n) =>
-      (n * n + n + 41) % p === 0
+    const roots = Array.from({ length: p }, (_, n) => n).filter(
+      (n) => (n * n + n + 41) % p === 0,
     )
     console.log(`mod ${p}: ${roots.length ? roots.join(", ") : "none"}`)
   }
@@ -78,7 +80,7 @@ if (import.meta.main) {
     const probability = Number(numerator) / Number(choose(total, 41))
     console.log(
       `${total} eligible positions: expected ${
-        41 * 256 / total
+        (41 * 256) / total
       } marks; P(at least 40) = ${probability}`,
     )
   }
@@ -94,7 +96,7 @@ if (import.meta.main) {
     const numerator = choose(256, 40) * choose(total - 256, 1) + choose(256, 41)
     console.log(
       `through ${p}: ${total} eligible positions; expected ${
-        41 * 256 / total
+        (41 * 256) / total
       } marks; P(at least 40) = ${
         Number(numerator) / Number(choose(total, 41))
       }`,

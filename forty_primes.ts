@@ -1,12 +1,11 @@
-/// <reference lib="deno.ns" />
-
+import { writeFile } from "node:fs/promises"
 import { primeSieve } from "./src/spiral.ts"
 
 const polynomial = (n: number) => n * n + n + 41
 const primes = primeSieve(polynomial(40))
-const smallPrimes = Array.from({ length: 39 }, (_, index) => index + 2).filter((
-  p,
-) => primes[p])
+const smallPrimes = Array.from({ length: 39 }, (_, index) => index + 2).filter(
+  (p) => primes[p],
+)
 for (const p of smallPrimes) {
   if (
     Array.from({ length: p }, (_, n) => n).some((n) => polynomial(n) % p === 0)
@@ -15,8 +14,8 @@ for (const p of smallPrimes) {
   }
 }
 if (
-  !Array.from({ length: 40 }, (_, n) => polynomial(n)).every((value) =>
-    primes[value]
+  !Array.from({ length: 40 }, (_, n) => polynomial(n)).every(
+    (value) => primes[value],
   )
 ) {
   throw new Error("The first forty values must be prime")
@@ -33,16 +32,16 @@ const parts = [
   '<text x="90" y="145" font-size="17" fill="#adbdce">The first forty values, for n = 0, …, 39, are all prime.</text>',
 ]
 for (let n = 0; n < 40; n++) {
-  const x = 90 + n % 8 * 103
+  const x = 90 + (n % 8) * 103
   const y = 185 + Math.floor(n / 8) * 80
   parts.push(
     `<rect x="${x}" y="${y}" width="92" height="68" fill="none" stroke="#31465a"/>`,
     `<text x="${x + 10}" y="${
       y + 20
     }" font-size="13" fill="#adbdce">n = ${n}</text>`,
-    `<text x="${x + 10}" y="${y + 52}" font-size="24" fill="#6de2cc">${
-      polynomial(n)
-    }</text>`,
+    `<text x="${x + 10}" y="${y + 52}" font-size="24" fill="#6de2cc">${polynomial(
+      n,
+    )}</text>`,
   )
 }
 parts.push(
@@ -52,7 +51,7 @@ parts.push(
   '<text x="90" y="758" font-size="24">Why the streak survives</text>',
 )
 for (const [index, p] of smallPrimes.entries()) {
-  const x = 90 + index % 6 * 136
+  const x = 90 + (index % 6) * 136
   const y = 815 + Math.floor(index / 6) * 48
   parts.push(
     `<text x="${x}" y="${y}" font-size="17" fill="#6de2cc">mod ${p}</text>`,
@@ -70,7 +69,7 @@ parts.push(
   '<text x="90" y="1065">In a spiral centered on 41, these values lie on one diagonal.</text>',
   "</g></g></svg>",
 )
-await Deno.writeTextFile(
+await writeFile(
   new URL("./forty_primes.svg", import.meta.url),
   parts.join("\n") + "\n",
 )

@@ -1,5 +1,4 @@
-/// <reference lib="deno.ns" />
-
+import { test } from "vite-plus/test"
 import { choose, primeStreak } from "../explore.ts"
 import {
   createSpiral,
@@ -30,7 +29,7 @@ const trialPrime = (value: number): boolean => {
   return true
 }
 
-Deno.test("sieve agrees with trial division over the entire UI range", () => {
+test("sieve agrees with trial division over the entire UI range", () => {
   const limit = MAX_START + MAX_SIDE ** 2 - 1
   const sieve = primeSieve(limit)
   for (let value = 0; value <= limit; value++) {
@@ -43,11 +42,13 @@ Deno.test("sieve agrees with trial division over the entire UI range", () => {
   equal([...primeSieve(1)], [0, 0])
 })
 
-Deno.test("first ring starts right and turns counterclockwise", () => {
+test("first ring starts right and turns counterclockwise", () => {
   equal(
-    createSpiral({ side: 3, start: 41 }).map((
-      { value, x, y },
-    ) => [value, x, y]),
+    createSpiral({ side: 3, start: 41 }).map(({ value, x, y }) => [
+      value,
+      x,
+      y,
+    ]),
     [
       [41, 0, 0],
       [42, 1, 0],
@@ -62,7 +63,7 @@ Deno.test("first ring starts right and turns counterclockwise", () => {
   )
 })
 
-Deno.test("all supported sizes cover a square exactly once, including shifted ranges", () => {
+test("all supported sizes cover a square exactly once, including shifted ranges", () => {
   for (const side of [1, 3, 11, 21, 41, 101, MAX_SIDE]) {
     for (const start of [1, 41, MAX_START]) {
       const points = createSpiral({ side, start })
@@ -80,7 +81,7 @@ Deno.test("all supported sizes cover a square exactly once, including shifted ra
   }
 })
 
-Deno.test("the square ray and the 41 diagonal match their polynomial identities", () => {
+test("the square ray and the 41 diagonal match their polynomial identities", () => {
   const ordinary = createSpiral({ side: 101, start: 1 })
   const squares = ordinary.filter(({ x, y }) => x === y && x > 0)
   equal(squares.length, 50)
@@ -89,17 +90,18 @@ Deno.test("the square ray and the 41 diagonal match their polynomial identities"
     equal(point.prime, false)
   }
   const diagonal = createSpiral({ side: 41, start: 41 }).filter((point) =>
-    onDiagonal(point, "rising")
+    onDiagonal(point, "rising"),
   )
   equal(diagonal.length, 41)
   equal(diagonal.filter(({ prime }) => prime).length, 40)
-  equal(diagonal.filter(({ prime }) => !prime).map(({ value }) => value), [
-    1681,
-  ])
+  equal(
+    diagonal.filter(({ prime }) => !prime).map(({ value }) => value),
+    [1681],
+  )
   for (const { value, x } of diagonal) equal(value, 4 * x * x - 2 * x + 41)
 })
 
-Deno.test("shuffling preserves mark count, seed reproducibility, and input", () => {
+test("shuffling preserves mark count, seed reproducibility, and input", () => {
   const marks = createSpiral({ side: 41, start: 41 }).map(({ prime }) => prime)
   const original = [...marks]
   const shuffled = shuffleMarks(marks, 7)
@@ -115,18 +117,21 @@ Deno.test("shuffling preserves mark count, seed reproducibility, and input", () 
   equal(shuffleMarks([false, false, false], 1), [false, false, false])
 })
 
-Deno.test("factorization reconstructs values and only emits primes", () => {
+test("factorization reconstructs values and only emits primes", () => {
   equal(factorize(1), [])
   equal(factorize(1681), [41, 41])
   equal(factorize(10201), [101, 101])
   for (let value = 2; value <= 2000; value++) {
     const factors = factorize(value)
-    equal(factors.reduce((product, factor) => product * factor, 1), value)
+    equal(
+      factors.reduce((product, factor) => product * factor, 1),
+      value,
+    )
     assert(factors.every(trialPrime), `Composite factor of ${value}`)
   }
 })
 
-Deno.test("parity-preserving shuffles retain both class counts and are reproducible", () => {
+test("parity-preserving shuffles retain both class counts and are reproducible", () => {
   for (const side of [1, 11, 41]) {
     for (const start of [1, 2, 41]) {
       const points = createSpiral({ side, start })
@@ -134,7 +139,7 @@ Deno.test("parity-preserving shuffles retain both class counts and are reproduci
       equal(shuffled, shuffleWithinParity(points, 7))
       for (const parity of [0, 1]) {
         const indices = points.flatMap((point, index) =>
-          point.value % 2 === parity ? [index] : []
+          point.value % 2 === parity ? [index] : [],
         )
         equal(
           indices.filter((index) => shuffled[index]).length,
@@ -149,7 +154,7 @@ Deno.test("parity-preserving shuffles retain both class counts and are reproduci
   }
 })
 
-Deno.test("invalid sizes, offsets, sieve bounds, and factorization inputs are rejected", () => {
+test("invalid sizes, offsets, sieve bounds, and factorization inputs are rejected", () => {
   const rejects = (run: () => unknown) => {
     try {
       run()
@@ -177,7 +182,7 @@ Deno.test("invalid sizes, offsets, sieve bounds, and factorization inputs are re
   rejects(() => choose(Infinity, 1))
 })
 
-Deno.test("polynomial streaks end at the expected composite boundaries", () => {
+test("polynomial streaks end at the expected composite boundaries", () => {
   equal(primeStreak(1), 0)
   equal(primeStreak(2), 1)
   equal(primeStreak(3), 2)
@@ -188,7 +193,7 @@ Deno.test("polynomial streaks end at the expected composite boundaries", () => {
   equal(primeStreak(97), 1)
 })
 
-Deno.test("binomial coefficients satisfy boundary, symmetry, and sampling normalization", () => {
+test("binomial coefficients satisfy boundary, symmetry, and sampling normalization", () => {
   assert(choose(0, 0) === 1n, "Empty choice")
   assert(choose(5, 2) === 10n, "Known coefficient")
   assert(choose(5, -1) === 0n && choose(5, 6) === 0n, "Impossible choices")
