@@ -19,13 +19,13 @@ const draftSelected = signal("41")
 const seed = signal(1)
 const preserveParity = signal(false)
 const points = computed(() =>
-  createSpiral({ side: side.value, start: start.value })
+  createSpiral({ side: side.value, start: start.value }),
 )
 const marks = computed(() => points.value.map(({ prime }) => prime))
 const shuffledMarks = computed(() =>
   preserveParity.value
     ? shuffleWithinParity(points.value, seed.value)
-    : shuffleMarks(marks.value, seed.value)
+    : shuffleMarks(marks.value, seed.value),
 )
 const primeCount = computed(() => marks.value.filter(Boolean).length)
 const last = computed(() => start.value + side.value ** 2 - 1)
@@ -38,9 +38,11 @@ const selectNumber = (number: number) => {
   draftSelected.value = String(number)
 }
 
-const setExperiment = (
-  options: { start: number; side: number; diagonal: Diagonal },
-) =>
+const setExperiment = (options: {
+  start: number
+  side: number
+  diagonal: Diagonal
+}) =>
   batch(() => {
     start.value = options.start
     draftStart.value = String(options.start)
@@ -54,10 +56,11 @@ const Plot = ({ shuffled }: { shuffled: boolean }) => {
   const extent = side.value + 1
   const plotMarks = shuffled ? shuffledMarks.value : marks.value
   const highlighted = points.value.filter((point) =>
-    onDiagonal(point, diagonal.value)
+    onDiagonal(point, diagonal.value),
   )
-  const highlightedCount =
-    highlighted.filter((point) => plotMarks[point.value - start.value]).length
+  const highlightedCount = highlighted.filter(
+    (point) => plotMarks[point.value - start.value],
+  ).length
   const label = shuffled ? "Shuffled positions" : "Prime positions"
   return (
     <figure>
@@ -73,19 +76,19 @@ const Plot = ({ shuffled }: { shuffled: boolean }) => {
         class="plot"
         viewBox={`${-half - 1} ${-half - 1} ${extent} ${extent}`}
         role="img"
-        aria-label={`${label}: ${
-          format(primeCount.value)
-        } marked positions. ${highlightedCount} of ${highlighted.length} highlighted positions are marked.`}
+        aria-label={`${label}: ${format(
+          primeCount.value,
+        )} marked positions. ${highlightedCount} of ${highlighted.length} highlighted positions are marked.`}
         onClick={(event) => {
           const rect = event.currentTarget.getBoundingClientRect()
           const x = Math.round(
-            (event.clientX - rect.left) / rect.width * extent - half - 1,
+            ((event.clientX - rect.left) / rect.width) * extent - half - 1,
           )
           const y = Math.round(
-            (event.clientY - rect.top) / rect.height * extent - half - 1,
+            ((event.clientY - rect.top) / rect.height) * extent - half - 1,
           )
-          const point = points.value.find((point) =>
-            point.x === x && point.y === y
+          const point = points.value.find(
+            (point) => point.x === x && point.y === y,
           )
           if (point) selectNumber(point.value)
         }}
@@ -94,8 +97,7 @@ const Plot = ({ shuffled }: { shuffled: boolean }) => {
         <desc>
           {shuffled
             ? "The same number of marks, randomly reassigned to positions. Marks do not indicate primality here."
-            : "Numbers spiral outward from the center, starting right and then turning up, left, and down. Teal marks indicate primes."}
-          {" "}
+            : "Numbers spiral outward from the center, starting right and then turning up, left, and down. Teal marks indicate primes."}{" "}
           Click a position to inspect its number, or use the Inspect number
           field below.
         </desc>
@@ -113,7 +115,8 @@ const Plot = ({ shuffled }: { shuffled: boolean }) => {
         {points.value.map((point, index) => {
           const marked = plotMarks[index]
           if (
-            !marked && !onDiagonal(point, diagonal.value) &&
+            !marked &&
+            !onDiagonal(point, diagonal.value) &&
             (shuffled || side.value > 21)
           ) {
             return null
@@ -172,8 +175,7 @@ export const App = () => (
         numbers.
       </p>
       <p aria-live="polite">
-        {format(start.value)}–{format(last.value)} · {format(primeCount.value)}
-        {" "}
+        {format(start.value)}–{format(last.value)} · {format(primeCount.value)}{" "}
         primes in {format(side.value ** 2)} positions
       </p>
     </header>
@@ -196,7 +198,7 @@ export const App = () => (
             step="1"
             required
             value={draftStart.value}
-            onInput={(event) => draftStart.value = event.currentTarget.value}
+            onInput={(event) => (draftStart.value = event.currentTarget.value)}
           />
         </label>
         <button type="submit">Apply</button>
@@ -209,10 +211,13 @@ export const App = () => (
             batch(() => {
               side.value = Number(event.currentTarget.value)
               if (selected.value > last.value) selectNumber(start.value)
-            })}
+            })
+          }
         >
           {[11, 21, 41, 101, 201].map((size) => (
-            <option key={size} value={size}>{size} × {size}</option>
+            <option key={size} value={size}>
+              {size} × {size}
+            </option>
           ))}
         </select>
       </label>
@@ -221,7 +226,8 @@ export const App = () => (
         <select
           value={diagonal.value}
           onChange={(event) =>
-            diagonal.value = event.currentTarget.value as Diagonal}
+            (diagonal.value = event.currentTarget.value as Diagonal)
+          }
         >
           <option value="none">None</option>
           <option value="rising">Upper-right / lower-left</option>
@@ -233,63 +239,67 @@ export const App = () => (
         <select
           value={preserveParity.value ? "parity" : "all"}
           onChange={(event) =>
-            preserveParity.value = event.currentTarget.value === "parity"}
+            (preserveParity.value = event.currentTarget.value === "parity")
+          }
         >
           <option value="all">All positions</option>
           <option value="parity">Odd / even numbers</option>
         </select>
       </label>
-      <button type="button" onClick={() => seed.value++}>Reshuffle</button>
+      <button type="button" onClick={() => seed.value++}>
+        Reshuffle
+      </button>
     </div>
     <div class="presets">
       <button
         type="button"
         onClick={() =>
-          setExperiment({ start: 1, side: 101, diagonal: "square-ray" })}
+          setExperiment({ start: 1, side: 101, diagonal: "square-ray" })
+        }
       >
         Odd squares
       </button>
       <button
         type="button"
         onClick={() =>
-          setExperiment({ start: 41, side: 41, diagonal: "rising" })}
+          setExperiment({ start: 41, side: 41, diagonal: "rising" })
+        }
       >
         Forty primes
       </button>
     </div>
     <p class="guide">
-      Try <strong>Forty primes</strong>{" "}
-      for a diagonal with 40 primes and one composite, 1,681 = 41 × 41.{" "}
-      <strong>Odd squares</strong>{" "}
-      shows a ray containing 1, 9, 25, 49, … with no primes. Click a position to
-      inspect its number; use <strong>Reshuffle</strong>{" "}
-      to change the comparison.
+      Try <strong>Forty primes</strong> for a diagonal with 40 primes and one
+      composite, 1,681 = 41 × 41. <strong>Odd squares</strong> shows a ray
+      containing 1, 9, 25, 49, … with no primes. Click a position to inspect its
+      number; use <strong>Reshuffle</strong> to change the comparison.
     </p>
     <div class="plots">
       <Plot shuffled={false} />
       <Plot shuffled />
     </div>
     <p class="legend">
-      Teal: prime positions on the left; shuffled marks on the right.{" "}
-      Amber: highlighted line. Both panels have exactly{" "}
-      {format(primeCount.value)} marks.
+      Teal: prime positions on the left; shuffled marks on the right. Amber:
+      highlighted line. Both panels have exactly {format(primeCount.value)}{" "}
+      marks.
       {preserveParity.value && (
-        <>{" "}Odd and even numbers keep their separate mark counts.</>
+        <> Odd and even numbers keep their separate mark counts.</>
       )}
     </p>
     {diagonal.value !== "none" && (
       <p class="formula">
         {diagonal.value === "rising"
           ? `Highlighted numbers: 4x² − 2x + ${format(start.value)}, x = −${
-            (side.value - 1) / 2
-          }, …, ${(side.value - 1) / 2}.`
-          : `Highlighted numbers: (2k + 1)² + ${
-            format(start.value - 1)
-          }, k = 0, …, ${(side.value - 1) / 2}.`}
-        {start.value === 41 && side.value >= 41 &&
+              (side.value - 1) / 2
+            }, …, ${(side.value - 1) / 2}.`
+          : `Highlighted numbers: (2k + 1)² + ${format(
+              start.value - 1,
+            )}, k = 0, …, ${(side.value - 1) / 2}.`}
+        {start.value === 41 &&
+          side.value >= 41 &&
           diagonal.value === "rising" && (
-          <>{" "}At x = −20, the number is 1,681 = 41 × 41.</>
-        )}
+            <> At x = −20, the number is 1,681 = 41 × 41.</>
+          )}
       </p>
     )}
     <section class="inspection" aria-label="Number inspection">
@@ -308,7 +318,9 @@ export const App = () => (
             step="1"
             required
             value={draftSelected.value}
-            onInput={(event) => draftSelected.value = event.currentTarget.value}
+            onInput={(event) =>
+              (draftSelected.value = event.currentTarget.value)
+            }
           />
         </label>
         <button type="submit">Inspect</button>
@@ -328,11 +340,12 @@ export const App = () => (
         </button>
       </form>
       <p role="status">
-        <strong>{format(selected.value)}</strong> {selected.value === 1
+        <strong>{format(selected.value)}</strong>{" "}
+        {selected.value === 1
           ? "is neither prime nor composite."
           : selectedPoint.value.prime
-          ? "is prime."
-          : `= ${factors.value.map(format).join(" × ")}.`}{" "}
+            ? "is prime."
+            : `= ${factors.value.map(format).join(" × ")}.`}{" "}
         Position ({selectedPoint.value.x}, {selectedPoint.value.y}).
       </p>
     </section>

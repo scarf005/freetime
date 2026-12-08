@@ -44,9 +44,11 @@ test("sieve agrees with trial division over the entire UI range", () => {
 
 test("first ring starts right and turns counterclockwise", () => {
   equal(
-    createSpiral({ side: 3, start: 41 }).map((
-      { value, x, y },
-    ) => [value, x, y]),
+    createSpiral({ side: 3, start: 41 }).map(({ value, x, y }) => [
+      value,
+      x,
+      y,
+    ]),
     [
       [41, 0, 0],
       [42, 1, 0],
@@ -88,13 +90,14 @@ test("the square ray and the 41 diagonal match their polynomial identities", () 
     equal(point.prime, false)
   }
   const diagonal = createSpiral({ side: 41, start: 41 }).filter((point) =>
-    onDiagonal(point, "rising")
+    onDiagonal(point, "rising"),
   )
   equal(diagonal.length, 41)
   equal(diagonal.filter(({ prime }) => prime).length, 40)
-  equal(diagonal.filter(({ prime }) => !prime).map(({ value }) => value), [
-    1681,
-  ])
+  equal(
+    diagonal.filter(({ prime }) => !prime).map(({ value }) => value),
+    [1681],
+  )
   for (const { value, x } of diagonal) equal(value, 4 * x * x - 2 * x + 41)
 })
 
@@ -120,7 +123,10 @@ test("factorization reconstructs values and only emits primes", () => {
   equal(factorize(10201), [101, 101])
   for (let value = 2; value <= 2000; value++) {
     const factors = factorize(value)
-    equal(factors.reduce((product, factor) => product * factor, 1), value)
+    equal(
+      factors.reduce((product, factor) => product * factor, 1),
+      value,
+    )
     assert(factors.every(trialPrime), `Composite factor of ${value}`)
   }
 })
@@ -133,7 +139,7 @@ test("parity-preserving shuffles retain both class counts and are reproducible",
       equal(shuffled, shuffleWithinParity(points, 7))
       for (const parity of [0, 1]) {
         const indices = points.flatMap((point, index) =>
-          point.value % 2 === parity ? [index] : []
+          point.value % 2 === parity ? [index] : [],
         )
         equal(
           indices.filter((index) => shuffled[index]).length,
