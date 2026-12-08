@@ -1,5 +1,4 @@
-/// <reference lib="deno.ns" />
-
+import { writeFile } from "node:fs/promises"
 import { primeSieve } from "./src/spiral.ts"
 
 const polynomial = (n: number) => n * n + n + 41
@@ -70,7 +69,7 @@ parts.push(
   '<text x="90" y="1065">In a spiral centered on 41, these values lie on one diagonal.</text>',
   "</g></g></svg>",
 )
-await Deno.writeTextFile(
+await writeFile(
   new URL("./forty_primes.svg", import.meta.url),
   parts.join("\n") + "\n",
 )

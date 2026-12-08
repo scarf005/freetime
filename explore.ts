@@ -1,5 +1,3 @@
-/// <reference lib="deno.ns" />
-
 import { MAX_START, primeSieve } from "./src/spiral.ts"
 
 export const choose = (total: number, count: number): bigint => {
