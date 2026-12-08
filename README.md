@@ -29,8 +29,8 @@ Click a position or use **Inspect number** to check its primality and factors. C
 
 ## Run and reproduce
 
-- `deno task dev` starts the local explorer.
-- `deno task explore` compares starting numbers from 1 through 10,000 and checks the polynomial behind the forty-prime diagonal.
+- `pnpm install`, then `pnpm dev` starts the local explorer.
+- `pnpm explore` compares starting numbers from 1 through 10,000 and checks the polynomial behind the forty-prime diagonal.
 - `python prime_census.py --centers 100000000` compares the same 41-cell diagonal for starting numbers from 1 through 100,000,000. Within that range, 41 is the only start yielding 40 primes; the next highest count is 33 at 21,377.
 
 ## Origin
